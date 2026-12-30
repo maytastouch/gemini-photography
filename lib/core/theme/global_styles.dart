@@ -431,7 +431,7 @@ List<StyleRule> get globalStyles => [
     ),
     css('.hero__img').styles(
       width: 100.percent,
-      raw: {'aspect-ratio': '4 / 5', 'object-fit': 'cover'},
+      raw: {'aspect-ratio': '4 / 5', 'object-fit': 'cover', 'object-position': 'center 20%'},
     ),
     css('.hero__floating-card').styles(
       position: Position.absolute(bottom: 24.px, left: (-24).px),
@@ -501,7 +501,7 @@ List<StyleRule> get globalStyles => [
     ),
     css('.package-card__img').styles(
       width: 100.percent,
-      raw: {'aspect-ratio': '4 / 3', 'object-fit': 'cover'},
+      raw: {'aspect-ratio': '4 / 3', 'object-fit': 'cover', 'object-position': 'center 20%'},
     ),
     css('.package-card__badge').styles(
       position: Position.absolute(top: 14.px, left: 14.px),
@@ -1010,7 +1010,7 @@ List<StyleRule> get globalStyles => [
       width: 68.px,
       height: 54.px,
       radius: BorderRadius.circular(10.px),
-      raw: {'object-fit': 'cover', 'flex-shrink': '0'},
+      raw: {'object-fit': 'cover', 'object-position': 'center 20%', 'flex-shrink': '0'},
     ),
     css('.summary-row').styles(
       display: Display.flex,
@@ -1166,7 +1166,12 @@ List<StyleRule> get globalStyles => [
     ),
     css('.portfolio-card__img').styles(
       width: 100.percent,
-      raw: {'aspect-ratio': '4 / 5', 'object-fit': 'cover', 'transition': 'transform 320ms ease'},
+      raw: {
+        'aspect-ratio': '4 / 5',
+        'object-fit': 'cover',
+        'object-position': 'center 18%',
+        'transition': 'transform 320ms ease',
+      },
     ),
     css('&:hover .portfolio-card__img').styles(
       raw: {'transform': 'scale(1.03)'},
@@ -1210,7 +1215,7 @@ List<StyleRule> get globalStyles => [
       raw: {'grid-template-columns': 'minmax(0, 1.15fr) minmax(0, 0.85fr)'},
     ),
     css('.lightbox-media').styles(
-      backgroundColor: DesignTokens.surfaceWarm,
+      backgroundColor: DesignTokens.obsidian,
       display: Display.flex,
       alignItems: AlignItems.center,
       justifyContent: JustifyContent.center,
@@ -1218,7 +1223,7 @@ List<StyleRule> get globalStyles => [
     css('.lightbox-img').styles(
       width: 100.percent,
       maxHeight: 78.vh,
-      raw: {'object-fit': 'cover'},
+      raw: {'object-fit': 'contain'},
     ),
     css('.lightbox-info').styles(
       display: Display.flex,

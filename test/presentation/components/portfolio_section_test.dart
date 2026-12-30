@@ -20,13 +20,13 @@ void main() {
 
       tester.pumpComponent(PortfolioSection(controller: controller));
 
-      expect(find.text('Morning Light in the Loft'), findsOneComponent);
-      expect(find.text('Coastal Golden Hour'), findsOneComponent);
+      expect(find.text('Milestone Editorial'), findsOneComponent);
+      expect(find.text('Golden Bokeh Garden'), findsOneComponent);
 
       // Filter to Editorial
       await tester.click(find.byKey(const ValueKey('portfolio-filter-editorial')));
-      expect(find.text('Morning Light in the Loft'), findsOneComponent);
-      expect(find.text('Coastal Golden Hour'), findsNothing);
+      expect(find.text('Milestone Editorial'), findsOneComponent);
+      expect(find.text('Golden Bokeh Garden'), findsNothing);
 
       // Open lightbox
       await tester.click(find.byKey(const ValueKey('portfolio-card-pf-1')));

@@ -42,8 +42,8 @@ class _PortfolioSectionState extends State<PortfolioSection> {
           h2(classes: 'section-title', [Component.text('Recent Stories & Studies')]),
           p(classes: 'section-subtitle', [
             Component.text(
-              'Curated placeholder plates structured for effortless 1-to-1 photo swaps via '
-              'AssetRegistry. Filter by collection or click any frame to inspect in lightbox view.',
+              'Explore recent portraits, editorial sessions, and couples stories captured by '
+              'Gemini Photography. Filter by collection or tap any image for full-frame lightbox view.',
             ),
           ]),
         ]),

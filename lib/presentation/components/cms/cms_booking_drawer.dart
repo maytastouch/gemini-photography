@@ -6,7 +6,7 @@ import '../../../core/utils/date_formatter.dart';
 import '../../../domain/entities/booking.dart';
 
 /// Slide-over inspection drawer allowing the photographer to review a client's
-/// full session brief and update booking status.
+/// full session brief, contact them in one tap, and update booking status.
 class CmsBookingDrawer extends StatelessComponent {
   const CmsBookingDrawer({
     required this.booking,
@@ -21,6 +21,8 @@ class CmsBookingDrawer extends StatelessComponent {
 
   @override
   Component build(BuildContext context) {
+    final phoneDigits = booking.clientPhone.replaceAll(RegExp(r'\D'), '');
+
     return div(key: const ValueKey('cms-booking-drawer'), classes: 'drawer-backdrop', [
       aside(classes: 'drawer-panel', [
         div(
@@ -55,11 +57,35 @@ class CmsBookingDrawer extends StatelessComponent {
             ),
           ],
         ),
-        div([
-          span(classes: 'status-badge status-badge--${booking.status.name}', [
-            Component.text(booking.status.label),
-          ]),
-        ]),
+        div(
+          styles: Styles(
+            display: Display.flex,
+            flexWrap: FlexWrap.wrap,
+            alignItems: AlignItems.center,
+            gap: Gap.all(8.px),
+          ),
+          [
+            span(classes: 'status-badge status-badge--${booking.status.name}', [
+              Component.text(booking.status.label),
+            ]),
+            a(
+              href: 'https://wa.me/$phoneDigits',
+              attributes: const {'target': '_blank', 'rel': 'noopener'},
+              classes: 'cms-quick-contact',
+              [const Component.text('WhatsApp')],
+            ),
+            a(
+              href: 'tel:$phoneDigits',
+              classes: 'cms-quick-contact',
+              [const Component.text('Call')],
+            ),
+            a(
+              href: 'mailto:${booking.clientEmail}',
+              classes: 'cms-quick-contact',
+              [const Component.text('Email')],
+            ),
+          ],
+        ),
         div(
           styles: Styles(
             padding: Padding.all(18.px),

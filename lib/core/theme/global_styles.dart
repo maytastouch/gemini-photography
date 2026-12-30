@@ -1375,6 +1375,64 @@ List<StyleRule> get globalStyles => [
     ),
   ]),
 
+  // Active Special Announcement Ribbon (Storefront)
+  css('.promo-banner', [
+    css('&').styles(
+      backgroundColor: DesignTokens.obsidian,
+      color: DesignTokens.boneText,
+      padding: Padding.symmetric(vertical: 10.px),
+      fontSize: 13.px,
+    ),
+    css('.promo-banner__inner').styles(
+      display: Display.flex,
+      flexWrap: FlexWrap.wrap,
+      alignItems: AlignItems.center,
+      justifyContent: JustifyContent.center,
+      gap: Gap.all(14.px),
+      textAlign: TextAlign.center,
+    ),
+    css('.promo-banner__link').styles(
+      color: const Color('#E8B79E'),
+      fontWeight: FontWeight.w600,
+      raw: {'white-space': 'nowrap'},
+    ),
+  ]),
+  css('.status-dot--waitlist').styles(
+    backgroundColor: DesignTokens.warning,
+  ),
+  css('.package-card__promo-badge').styles(
+    position: Position.absolute(top: 14.px, right: 14.px),
+    padding: Padding.symmetric(horizontal: 11.px, vertical: 5.px),
+    radius: BorderRadius.circular(999.px),
+    backgroundColor: DesignTokens.accent,
+    color: DesignTokens.surface,
+    fontSize: 11.px,
+    fontWeight: FontWeight.w700,
+    letterSpacing: 0.06.em,
+  ),
+  css('.package-card__price-group').styles(
+    display: Display.flex,
+    alignItems: AlignItems.baseline,
+    gap: Gap.all(8.px),
+  ),
+  css('.price-strike').styles(
+    fontSize: 15.px,
+    color: DesignTokens.inkMuted,
+    raw: {'text-decoration': 'line-through'},
+  ),
+  css('.pkg-pill__tag').styles(
+    fontSize: 11.5.px,
+    fontWeight: FontWeight.w600,
+    color: DesignTokens.success,
+  ),
+  css('.summary-row--discount').styles(
+    color: DesignTokens.success,
+    fontWeight: FontWeight.w600,
+  ),
+  css('.summary-row--discount strong').styles(
+    color: DesignTokens.success,
+  ),
+
   // =========================================================================
   // PHOTOGRAPHER CMS DASHBOARD
   // =========================================================================
@@ -1415,6 +1473,25 @@ List<StyleRule> get globalStyles => [
       textTransform: TextTransform.upperCase,
       color: DesignTokens.accent,
       fontWeight: FontWeight.w600,
+    ),
+    css('.cms-mobile-exit').styles(
+      display: Display.none,
+      alignItems: AlignItems.center,
+      justifyContent: JustifyContent.center,
+      minHeight: 36.px,
+      padding: Padding.symmetric(horizontal: 12.px, vertical: 6.px),
+      radius: BorderRadius.circular(999.px),
+      border: Border.all(style: BorderStyle.solid, color: const Color('#453E38'), width: 1.px),
+      backgroundColor: DesignTokens.obsidianSoft,
+      color: DesignTokens.boneText,
+      fontSize: 12.5.px,
+      fontWeight: FontWeight.w600,
+      cursor: Cursor.pointer,
+      raw: {'white-space': 'nowrap', 'flex-shrink': '0'},
+    ),
+    css('.cms-page-title').styles(
+      fontSize: 34.px,
+      margin: Margin.only(top: 4.px),
     ),
     css('.cms-nav').styles(
       display: Display.flex,
@@ -1567,7 +1644,86 @@ List<StyleRule> get globalStyles => [
       flexDirection: FlexDirection.column,
       gap: Gap.all(10.px),
     ),
+    css('.cms-stack').styles(
+      display: Display.flex,
+      flexDirection: FlexDirection.column,
+      gap: Gap.all(20.px),
+      raw: {'min-width': '0'},
+    ),
+    css('.cms-stack-sm').styles(
+      display: Display.flex,
+      flexDirection: FlexDirection.column,
+      gap: Gap.all(12.px),
+      raw: {'min-width': '0'},
+    ),
+    css('.cms-two-col').styles(
+      display: Display.grid,
+      gap: Gap.all(20.px),
+      alignItems: AlignItems.start,
+      raw: {'grid-template-columns': 'repeat(2, minmax(0, 1fr))'},
+    ),
+    css('.cms-subcard').styles(
+      backgroundColor: DesignTokens.canvas,
+      border: Border.all(style: BorderStyle.solid, color: DesignTokens.border, width: 1.px),
+      radius: BorderRadius.circular(14.px),
+      padding: Padding.all(18.px),
+      display: Display.flex,
+      flexDirection: FlexDirection.column,
+      gap: Gap.all(12.px),
+    ),
+    css('.cms-list-row').styles(
+      display: Display.flex,
+      alignItems: AlignItems.center,
+      justifyContent: JustifyContent.spaceBetween,
+      gap: Gap.all(12.px),
+      padding: Padding.all(14.px),
+      radius: BorderRadius.circular(12.px),
+      backgroundColor: DesignTokens.canvas,
+      border: Border.all(style: BorderStyle.solid, color: DesignTokens.border, width: 1.px),
+    ),
+    css('.cms-chip-grid').styles(
+      display: Display.flex,
+      flexWrap: FlexWrap.wrap,
+      gap: Gap.all(8.px),
+    ),
+    css('.cms-chip', [
+      css('&').styles(
+        minHeight: 38.px,
+        padding: Padding.symmetric(horizontal: 13.px, vertical: 7.px),
+        radius: BorderRadius.circular(999.px),
+        border: Border.all(style: BorderStyle.solid, color: DesignTokens.borderStrong, width: 1.px),
+        backgroundColor: DesignTokens.surface,
+        color: DesignTokens.inkPrimary,
+        fontSize: 12.5.px,
+        fontWeight: FontWeight.w500,
+        cursor: Cursor.pointer,
+      ),
+      css('&.cms-chip--active, &.cms-chip--active:hover').styles(
+        backgroundColor: DesignTokens.accent,
+        border: Border.all(style: BorderStyle.solid, color: DesignTokens.accent, width: 1.px),
+        color: DesignTokens.surface,
+        fontWeight: FontWeight.w600,
+      ),
+      css('&.cms-chip--closed, &.cms-chip--closed:hover').styles(
+        backgroundColor: DesignTokens.dangerSoft,
+        border: Border.all(style: BorderStyle.solid, color: DesignTokens.danger, width: 1.px),
+        color: DesignTokens.danger,
+        fontWeight: FontWeight.w600,
+      ),
+    ]),
   ]),
+  css('.cms-quick-contact').styles(
+    display: Display.inlineFlex,
+    alignItems: AlignItems.center,
+    minHeight: 32.px,
+    padding: Padding.symmetric(horizontal: 11.px, vertical: 4.px),
+    radius: BorderRadius.circular(999.px),
+    border: Border.all(style: BorderStyle.solid, color: DesignTokens.borderStrong, width: 1.px),
+    backgroundColor: DesignTokens.canvas,
+    color: DesignTokens.inkPrimary,
+    fontSize: 12.px,
+    fontWeight: FontWeight.w600,
+  ),
 
   // Status badges
   css('.status-badge').styles(
@@ -1642,25 +1798,53 @@ List<StyleRule> get globalStyles => [
     css('.testimonials-grid').styles(
       raw: {'grid-template-columns': '1fr'},
     ),
+    // Switch CMS shell to flex column on tablet/mobile to prevent CSS Grid 1fr horizontal blowout
     css('.cms-shell').styles(
-      raw: {'grid-template-columns': '1fr'},
+      display: Display.flex,
+      flexDirection: FlexDirection.column,
+      width: 100.percent,
+      maxWidth: 100.percent,
+      raw: {'overflow-x': 'clip'},
     ),
     css('.cms-shell .cms-sidebar').styles(
-      padding: Padding.symmetric(horizontal: 18.px, vertical: 16.px),
+      width: 100.percent,
+      maxWidth: 100.percent,
       border: Border.only(
         bottom: BorderSide.solid(color: DesignTokens.obsidianSoft, width: 1.px),
       ),
+      raw: {
+        'min-width': '0',
+        'padding': 'calc(14px + env(safe-area-inset-top, 0px)) 16px 12px',
+      },
     ),
     css('.cms-shell .cms-sidebar__brand').styles(
+      display: Display.flex,
+      flexDirection: FlexDirection.row,
+      alignItems: AlignItems.center,
+      justifyContent: JustifyContent.spaceBetween,
+      gap: Gap.all(12.px),
       padding: Padding.only(bottom: 12.px),
+    ),
+    css('.cms-shell .cms-sidebar__title').styles(
+      fontSize: 20.px,
+    ),
+    css('.cms-shell .cms-mobile-exit').styles(
+      display: Display.inlineFlex,
+    ),
+    css('.cms-shell .cms-desktop-back').styles(
+      display: Display.none,
     ),
     css('.cms-shell .cms-sidebar__note').styles(
       display: Display.none,
     ),
     css('.cms-shell .cms-nav').styles(
       flexDirection: FlexDirection.row,
-      margin: Margin.only(top: 12.px),
+      width: 100.percent,
+      maxWidth: 100.percent,
+      margin: Margin.only(top: 10.px),
+      padding: Padding.only(bottom: 2.px),
       raw: {
+        'min-width': '0',
         'overflow-x': 'auto',
         '-webkit-overflow-scrolling': 'touch',
         'scrollbar-width': 'none',
@@ -1668,16 +1852,36 @@ List<StyleRule> get globalStyles => [
     ),
     css('.cms-shell .cms-nav-btn').styles(
       width: Unit.auto,
-      minHeight: 42.px,
-      padding: Padding.symmetric(horizontal: 14.px, vertical: 9.px),
-      gap: Gap.all(8.px),
+      minHeight: 40.px,
+      padding: Padding.symmetric(horizontal: 14.px, vertical: 8.px),
+      gap: Gap.all(6.px),
       raw: {'white-space': 'nowrap', 'flex-shrink': '0'},
     ),
     css('.cms-shell .cms-main').styles(
-      padding: Padding.all(20.px),
+      width: 100.percent,
+      maxWidth: 100.percent,
+      raw: {
+        'min-width': '0',
+        'overflow-x': 'clip',
+        'padding': '18px 16px calc(36px + env(safe-area-inset-bottom, 0px))',
+      },
+    ),
+    css('.cms-shell .cms-page-title').styles(
+      fontSize: 26.px,
     ),
     css('.cms-shell .cms-stats-grid').styles(
+      gap: Gap.all(10.px),
+      margin: Margin.only(bottom: 18.px),
       raw: {'grid-template-columns': 'repeat(2, minmax(0, 1fr))'},
+    ),
+    css('.cms-shell .cms-stat-card').styles(
+      padding: Padding.all(14.px),
+    ),
+    css('.cms-shell .cms-stat-val').styles(
+      fontSize: 23.px,
+    ),
+    css('.cms-shell .cms-two-col').styles(
+      raw: {'grid-template-columns': '1fr'},
     ),
     css('.cms-shell .cms-calendar-split').styles(
       raw: {'grid-template-columns': '1fr'},
@@ -1908,15 +2112,18 @@ List<StyleRule> get globalStyles => [
     css('.cms-shell .cms-inspect-btn').styles(
       width: 100.percent,
     ),
+    css('.cms-shell .cms-list-row').styles(
+      flexWrap: FlexWrap.wrap,
+    ),
     css('.drawer-backdrop .drawer-panel').styles(
       maxWidth: 100.percent,
-      padding: Padding.all(22.px),
+      raw: {
+        'padding':
+            'calc(20px + env(safe-area-inset-top, 0px)) 18px calc(24px + env(safe-area-inset-bottom, 0px))',
+      },
     ),
   ]),
   css.media(MediaQuery.screen(maxWidth: 420.px), [
-    css('.cms-shell .cms-stats-grid').styles(
-      raw: {'grid-template-columns': '1fr'},
-    ),
     css('.slots-panel .slots-grid').styles(
       raw: {'grid-template-columns': '1fr'},
     ),

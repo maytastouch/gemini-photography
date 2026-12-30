@@ -1,8 +1,10 @@
 import '../../core/utils/date_formatter.dart';
+import '../../domain/entities/blocked_date.dart';
 import '../../domain/entities/booking.dart';
 import '../../domain/entities/faq_item.dart';
 import '../../domain/entities/photography_package.dart';
 import '../../domain/entities/portfolio_item.dart';
+import '../../domain/entities/studio_special.dart';
 import '../../domain/entities/testimonial.dart';
 
 /// Curated editorial placeholder seed data for Gemini Photography (priced in NAD).
@@ -233,6 +235,49 @@ abstract final class MockStudioSeed {
           'Absolutely. You can attach optional add-ons—such as 35mm Kodak Portra film rolls, heirloom linen print boxes, or extra shooting hours—directly inside the booking studio, or include custom art-direction notes in your brief.',
     ),
   ];
+
+  static const List<StudioSpecial> initialSpecials = [
+    StudioSpecial(
+      id: 'sp-1',
+      title: 'Portrait Season Special',
+      code: 'PORTRAIT10',
+      discountPercent: 10,
+      targetPackageId: 'pkg-essentials',
+      validUntilLabel: 'Limited weekday sessions',
+      isActive: true,
+    ),
+    StudioSpecial(
+      id: 'sp-2',
+      title: 'Golden Hour All-Packages Offer',
+      code: 'GOLDEN15',
+      discountPercent: 15,
+      targetPackageId: null,
+      validUntilLabel: 'Toggle active anytime in Studio CMS',
+      isActive: false,
+    ),
+  ];
+
+  static List<BlockedDate> initialBlockedDates({DateTime? referenceDate}) {
+    final base = DateFormatter.dateOnly(referenceDate ?? DateTime.now());
+    DateTime openOffset(int days) {
+      var candidate = base.add(Duration(days: days));
+      if (candidate.weekday == DateTime.sunday) {
+        candidate = candidate.add(const Duration(days: 1));
+      }
+      return candidate;
+    }
+
+    return [
+      BlockedDate(
+        date: openOffset(6),
+        reason: 'Destination editorial shoot — Swakopmund',
+      ),
+      BlockedDate(
+        date: openOffset(12),
+        reason: 'Personal leave & gallery archiving',
+      ),
+    ];
+  }
 
   /// Generates realistic mock client bookings anchored around [referenceDate]
   /// so both the booking calendar availability and the Photographer CMS

@@ -48,17 +48,37 @@ class _StorefrontPageState extends State<StorefrontPage> {
   Component build(BuildContext context) {
     final deps = component.dependencies;
     final booking = deps.bookingController;
+    final activeSpecials = booking.activeSpecials;
+    final settings = booking.studioSettings;
 
     return div(classes: 'storefront-shell', [
       StorefrontNavbar(
         pendingBookingsCount: deps.cmsController.stats.pendingCount,
         onOpenCms: component.onOpenCms,
       ),
+      if (activeSpecials.isNotEmpty)
+        div(classes: 'promo-banner', [
+          div(classes: 'container promo-banner__inner', [
+            span([
+              Component.text(
+                '✦ ${activeSpecials.first.title} · ${activeSpecials.first.discountPercent}% OFF '
+                '(${activeSpecials.first.code}) — ${activeSpecials.first.validUntilLabel}',
+              ),
+            ]),
+            const a(href: '#packages', classes: 'promo-banner__link', [
+              Component.text('View Offer →'),
+            ]),
+          ]),
+        ]),
       main_([
-        const HeroSection(),
+        HeroSection(
+          acceptingBookings: settings.acceptingBookings,
+          depositPercentage: settings.depositPercentage,
+        ),
         PackagesSection(
-          packages: booking.packages,
+          packages: booking.visiblePackages,
           selectedPackageId: booking.selectedPackage.id,
+          activeSpecials: activeSpecials,
           onSelectPackage: booking.selectPackage,
         ),
         BookingSection(

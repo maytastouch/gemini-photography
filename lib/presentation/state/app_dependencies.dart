@@ -2,6 +2,7 @@ import '../../data/datasources/mock_studio_seed.dart';
 import '../../data/repositories/in_memory_booking_repository.dart';
 import '../../data/repositories/in_memory_package_repository.dart';
 import '../../data/repositories/in_memory_studio_content_repository.dart';
+import '../../data/repositories/in_memory_studio_settings_repository.dart';
 import '../../domain/entities/faq_item.dart';
 import '../../domain/entities/testimonial.dart';
 import '../../domain/usecases/create_booking.dart';
@@ -21,15 +22,19 @@ class AppDependencies {
     required this.bookingRepository,
     required this.packageRepository,
     required this.studioContentRepository,
+    required this.studioSettingsRepository,
     required this.bookingController,
     required this.portfolioController,
     required this.cmsController,
   }) {
-    // Keep storefront availability and CMS dashboard automatically in sync.
-    bookingRepository.addListener(() {
+    // Keep storefront availability, specials, settings, and CMS automatically in sync.
+    void syncAll() {
       bookingController.refreshExternalChanges();
       cmsController.refreshExternalChanges();
-    });
+    }
+
+    bookingRepository.addListener(syncAll);
+    studioSettingsRepository.addListener(syncAll);
   }
 
   factory AppDependencies.seeded({DateTime Function()? clock}) {
@@ -43,9 +48,14 @@ class AppDependencies {
       testimonials: MockStudioSeed.testimonials,
       faqItems: MockStudioSeed.faqItems,
     );
+    final settingsRepo = InMemoryStudioSettingsRepository(
+      initialSpecials: MockStudioSeed.initialSpecials,
+      initialBlockedDates: MockStudioSeed.initialBlockedDates(referenceDate: nowFn()),
+    );
 
     final getAvailableSlots = GetAvailableSlots(
       bookingRepository: bookingRepo,
+      studioSettingsRepository: settingsRepo,
       clock: nowFn,
     );
     final createBooking = CreateBooking(
@@ -59,10 +69,12 @@ class AppDependencies {
       bookingRepository: bookingRepo,
       packageRepository: packageRepo,
       studioContentRepository: contentRepo,
+      studioSettingsRepository: settingsRepo,
       bookingController: BookingController(
         packageRepository: packageRepo,
         getAvailableSlots: getAvailableSlots,
         createBooking: createBooking,
+        studioSettingsRepository: settingsRepo,
         clock: nowFn,
       ),
       portfolioController: PortfolioController(
@@ -72,6 +84,8 @@ class AppDependencies {
       cmsController: CmsController(
         bookingRepository: bookingRepo,
         updateBookingStatus: updateBookingStatus,
+        studioSettingsRepository: settingsRepo,
+        packageRepository: packageRepo,
         clock: nowFn,
       ),
     );
@@ -80,6 +94,7 @@ class AppDependencies {
   final InMemoryBookingRepository bookingRepository;
   final InMemoryPackageRepository packageRepository;
   final InMemoryStudioContentRepository studioContentRepository;
+  final InMemoryStudioSettingsRepository studioSettingsRepository;
 
   final BookingController bookingController;
   final PortfolioController portfolioController;

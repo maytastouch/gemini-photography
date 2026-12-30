@@ -82,7 +82,7 @@ class _BookingSectionState extends State<BookingSection> {
         ]),
       ]),
       div(classes: 'pkg-selector-grid', [
-        for (final pkg in controller.packages)
+        for (final pkg in controller.visiblePackages)
           button(
             key: ValueKey('booking-pkg-${pkg.id}'),
             type: ButtonType.button,
@@ -91,7 +91,15 @@ class _BookingSectionState extends State<BookingSection> {
             [
               span(classes: 'pkg-pill__name', [Component.text(pkg.title)]),
               span(classes: 'pkg-pill__price', [
-                Component.text(CurrencyFormatter.formatNad(pkg.priceCents)),
+                Component.text(
+                  CurrencyFormatter.formatNad(controller.effectivePackagePriceCents(pkg)),
+                ),
+                if (controller.activeSpecialForPackage(pkg) != null)
+                  span(classes: 'pkg-pill__tag', [
+                    Component.text(
+                      ' (${controller.activeSpecialForPackage(pkg)!.discountPercent}% off)',
+                    ),
+                  ]),
               ]),
               span(classes: 'pkg-pill__dur', [
                 Component.text(
@@ -323,6 +331,20 @@ class _BookingSectionState extends State<BookingSection> {
         span([Component.text(pkg.title)]),
         strong([Component.text(CurrencyFormatter.formatNad(pkg.priceCents))]),
       ]),
+      if (controller.activeSpecialForPackage(pkg) != null)
+        div(classes: 'summary-row summary-row--discount', [
+          span([
+            Component.text(
+              'Special (${controller.activeSpecialForPackage(pkg)!.code} · '
+              '${controller.activeSpecialForPackage(pkg)!.discountPercent}% off)',
+            ),
+          ]),
+          strong([
+            Component.text(
+              '-${CurrencyFormatter.formatNad(pkg.priceCents - controller.selectedPackageEffectivePriceCents)}',
+            ),
+          ]),
+        ]),
       for (final addOn in controller.selectedAddOns)
         div(classes: 'summary-row', [
           span([Component.text('+ ${addOn.title}')]),
@@ -338,7 +360,11 @@ class _BookingSectionState extends State<BookingSection> {
         ]),
       ]),
       div(classes: 'summary-deposit', [
-        const span([Component.text('Estimated ${BrandConfig.depositPercentage}% Studio Retainer')]),
+        span([
+          Component.text(
+            'Estimated ${controller.studioSettings.depositPercentage}% Studio Retainer',
+          ),
+        ]),
         strong([Component.text(CurrencyFormatter.formatNad(controller.depositCents))]),
       ]),
       button(

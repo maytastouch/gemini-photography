@@ -6,19 +6,35 @@ import '../../core/config/brand_config.dart';
 import '../../core/utils/currency_formatter.dart';
 import '../../core/utils/date_formatter.dart';
 import '../../domain/entities/photography_package.dart';
+import '../../domain/entities/studio_special.dart';
 
-/// Displays Gemini Photography's curated bookable packages priced in NAD.
+/// Displays Gemini Photography's curated bookable packages priced in NAD,
+/// automatically reflecting any active specials published from the CMS.
 class PackagesSection extends StatelessComponent {
   const PackagesSection({
     required this.packages,
     required this.selectedPackageId,
     required this.onSelectPackage,
+    this.activeSpecials = const [],
     super.key,
   });
 
   final List<PhotographyPackage> packages;
   final String selectedPackageId;
   final void Function(PhotographyPackage package) onSelectPackage;
+  final List<StudioSpecial> activeSpecials;
+
+  StudioSpecial? _bestSpecialFor(PhotographyPackage pkg) {
+    StudioSpecial? best;
+    for (final special in activeSpecials) {
+      if (special.appliesToPackage(pkg.id)) {
+        if (best == null || special.discountPercent > best.discountPercent) {
+          best = special;
+        }
+      }
+    }
+    return best;
+  }
 
   @override
   Component build(BuildContext context) {
@@ -44,6 +60,9 @@ class PackagesSection extends StatelessComponent {
   Component _buildPackageCard(PhotographyPackage pkg) {
     final asset = AssetRegistry.resolve(pkg.imageAssetKey);
     final isSelected = pkg.id == selectedPackageId;
+    final special = _bestSpecialFor(pkg);
+    final effectiveCents = special?.applyDiscountCents(pkg.priceCents) ?? pkg.priceCents;
+
     final cardClasses = [
       'package-card',
       if (pkg.isPopular) 'package-card--featured',
@@ -55,14 +74,24 @@ class PackagesSection extends StatelessComponent {
         img(src: asset.src, alt: asset.alt, classes: 'package-card__img'),
         if (pkg.isPopular)
           const span(classes: 'package-card__badge', [Component.text('Most Requested')]),
+        if (special != null)
+          span(classes: 'package-card__promo-badge', [
+            Component.text('${special.discountPercent}% OFF · ${special.code}'),
+          ]),
       ]),
       div(classes: 'package-card__body', [
         span(classes: 'package-card__category', [Component.text(pkg.category)]),
         h3(classes: 'package-card__title', [Component.text(pkg.title)]),
         p(classes: 'package-card__subtitle', [Component.text(pkg.subtitle)]),
         div(classes: 'package-card__price-row', [
-          span(classes: 'package-card__price', [
-            Component.text(CurrencyFormatter.formatNad(pkg.priceCents)),
+          div(classes: 'package-card__price-group', [
+            span(classes: 'package-card__price', [
+              Component.text(CurrencyFormatter.formatNad(effectiveCents)),
+            ]),
+            if (special != null)
+              span(classes: 'price-strike', [
+                Component.text(CurrencyFormatter.formatNad(pkg.priceCents)),
+              ]),
           ]),
           span(classes: 'package-card__meta', [
             Component.text(

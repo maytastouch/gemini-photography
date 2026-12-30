@@ -1,0 +1,19 @@
+name: gemini_photography
+description: Editorial photography storefront, interactive booking studio, and photographer CMS built with Jaspr.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  jaspr: ^0.23.1
+  jaspr_router: ^0.8.2
+
+dev_dependencies:
+  jaspr_test: ^0.23.1
+  lints: ^6.0.0
+  test: ^1.29.0
+
+jaspr:
+  mode: client

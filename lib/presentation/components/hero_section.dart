@@ -1,0 +1,65 @@
+import 'package:jaspr/dom.dart';
+import 'package:jaspr/jaspr.dart';
+
+import '../../core/config/asset_registry.dart';
+import '../../core/config/brand_config.dart';
+
+/// Editorial asymmetric hero showcasing Gemini Photography's studio identity.
+class HeroSection extends StatelessComponent {
+  const HeroSection({super.key});
+
+  @override
+  Component build(BuildContext context) {
+    const heroAsset = AssetRegistry.heroPrimary;
+
+    return section(id: 'top', classes: 'hero', [
+      div(classes: 'container hero__grid', [
+        const div(classes: 'hero__content', [
+          span(classes: 'eyebrow', [Component.text(BrandConfig.heroEyebrow)]),
+          h1(classes: 'hero__headline', [Component.text(BrandConfig.heroHeadline)]),
+          p(classes: 'hero__subheadline', [Component.text(BrandConfig.heroSubheadline)]),
+          div(classes: 'hero__cta-row', [
+            a(href: '#booking', classes: 'btn btn--primary', [
+              Component.text('Book a Session'),
+            ]),
+            a(href: '#packages', classes: 'btn btn--outline', [
+              Component.text('Explore Packages'),
+            ]),
+          ]),
+          div(classes: 'hero__metrics', [
+            div([
+              div(classes: 'hero__metric-val', [Component.text('140+')]),
+              div(classes: 'hero__metric-label', [Component.text('Editorial & Lifestyle Shoots')]),
+            ]),
+            div([
+              div(classes: 'hero__metric-val', [Component.text('7–14d')]),
+              div(classes: 'hero__metric-label', [Component.text('Curated Gallery Delivery')]),
+            ]),
+            div([
+              div(classes: 'hero__metric-val', [Component.text('30%')]),
+              div(classes: 'hero__metric-label', [Component.text('Retainer to Lock Date')]),
+            ]),
+          ]),
+        ]),
+        div(classes: 'hero__media-wrap', [
+          div(classes: 'hero__frame', [
+            img(
+              src: heroAsset.src,
+              alt: heroAsset.alt,
+              classes: 'hero__img',
+            ),
+          ]),
+          const div(classes: 'hero__floating-card', [
+            div(classes: 'hero__floating-status', [
+              span(classes: 'status-dot', []),
+              Component.text('Now Booking Upcoming Season'),
+            ]),
+            div(classes: 'hero__floating-sub', [
+              Component.text(BrandConfig.studioLocation),
+            ]),
+          ]),
+        ]),
+      ]),
+    ]);
+  }
+}

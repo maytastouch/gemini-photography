@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Botanical Atelier">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8EAE2"/>
+      <stop offset="100%" stop-color="#C9CEBE"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  
+  <circle cx="560" cy="250" r="160.0" fill="#FFF7EA" opacity="0.55"/>
+  <path d="M 272.0 1000 C 304.0 680.0, 384.0 460.0, 496.0 240.0" fill="none" stroke="#5B6A58" stroke-width="2.5" opacity="0.5"/>
+  <ellipse cx="376.0" cy="520.0" rx="104.0" ry="55.0" transform="rotate(-28 376.0 520.0)" fill="#8A7760" opacity="0.42"/>
+  <ellipse cx="440.00000000000006" cy="380.0" rx="88.0" ry="45.0" transform="rotate(24 440.00000000000006 380.0)" fill="#5B6A58" opacity="0.38"/>
+  <ellipse cx="336.0" cy="670.0" rx="112.00000000000001" ry="55.0" transform="rotate(18 336.0 670.0)" fill="#8A7760" opacity="0.34"/>
+
+  <!-- Editorial viewfinder corner ticks -->
+  <g stroke="#1F1B18" stroke-opacity="0.24" stroke-width="1.2" fill="none">
+    <path d="M 28 46 L 28 28 L 46 28"/>
+    <path d="M 754 28 L 772 28 L 772 46"/>
+    <path d="M 28 954 L 28 972 L 46 972"/>
+    <path d="M 754 972 L 772 972 L 772 954"/>
+  </g>
+  <text x="36" y="962" font-family="Georgia, serif" font-style="italic" font-size="25" fill="#1F1B18" fill-opacity="0.62">Botanical Atelier</text>
+  <text x="764" y="44" text-anchor="end" font-family="-apple-system, sans-serif" letter-spacing="2.4" font-size="12" fill="#1F1B18" fill-opacity="0.48">EDITORIAL · 05</text>
+</svg>

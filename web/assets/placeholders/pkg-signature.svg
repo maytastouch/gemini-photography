@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Golden Hour Story">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EFE1D3"/>
+      <stop offset="100%" stop-color="#D2B299"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  
+  <circle cx="540" cy="210" r="108.0" fill="#FFF8ED" opacity="0.72"/>
+  <rect x="0" y="348.0" width="800" height="252.0" fill="#9A5B40" opacity="0.25"/>
+  <path d="M 0 372.0 Q 224.00000000000003 312.0 463.99999999999994 378.0 T 800 354.0 L 800 600 L 0 600 Z" fill="#61493B" opacity="0.32"/>
+  <line x1="96.0" y1="348.0" x2="704.0" y2="348.0" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1"/>
+
+  <!-- Editorial viewfinder corner ticks -->
+  <g stroke="#1F1B18" stroke-opacity="0.24" stroke-width="1.2" fill="none">
+    <path d="M 28 46 L 28 28 L 46 28"/>
+    <path d="M 754 28 L 772 28 L 772 46"/>
+    <path d="M 28 554 L 28 572 L 46 572"/>
+    <path d="M 754 572 L 772 572 L 772 554"/>
+  </g>
+  <text x="36" y="562" font-family="Georgia, serif" font-style="italic" font-size="25" fill="#1F1B18" fill-opacity="0.62">Golden Hour Story</text>
+  <text x="764" y="44" text-anchor="end" font-family="-apple-system, sans-serif" letter-spacing="2.4" font-size="12" fill="#1F1B18" fill-opacity="0.48">PKG 02 · 4:3</text>
+</svg>

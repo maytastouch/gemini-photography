@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Autumn Vows at Dusk">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EFE2D8"/>
+      <stop offset="100%" stop-color="#CFAF9A"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  
+  <path d="M 144.0 1000 L 144.0 360.0 A 256.0 256.0 0 0 1 656.0 360.0 L 656.0 1000 Z" fill="#8F523B" opacity="0.28"/>
+  <path d="M 208.0 1000 L 208.0 420.0 A 192.0 192.0 0 0 1 592.0 420.0 L 592.0 1000 Z" fill="#523E34" opacity="0.24"/>
+  <circle cx="500" cy="300" r="128.0" fill="#FFF9F0" opacity="0.65"/>
+  <path d="M 0 740.0 Q 280.0 640.0 560.0 760.0 T 800 720.0 L 800 1000 L 0 1000 Z" fill="#8F523B" opacity="0.34"/>
+
+  <!-- Editorial viewfinder corner ticks -->
+  <g stroke="#1F1B18" stroke-opacity="0.24" stroke-width="1.2" fill="none">
+    <path d="M 28 46 L 28 28 L 46 28"/>
+    <path d="M 754 28 L 772 28 L 772 46"/>
+    <path d="M 28 954 L 28 972 L 46 972"/>
+    <path d="M 754 972 L 772 972 L 772 954"/>
+  </g>
+  <text x="36" y="962" font-family="Georgia, serif" font-style="italic" font-size="25" fill="#1F1B18" fill-opacity="0.62">Autumn Vows at Dusk</text>
+  <text x="764" y="44" text-anchor="end" font-family="-apple-system, sans-serif" letter-spacing="2.4" font-size="12" fill="#1F1B18" fill-opacity="0.48">COUPLES · 04</text>
+</svg>

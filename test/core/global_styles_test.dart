@@ -21,5 +21,10 @@ void main() {
       expect(renderedCss, contains('.cms-nav-btn:hover:not(.cms-nav-btn--active)'));
       expect(renderedCss, contains('.cms-nav-btn.cms-nav-btn--active:hover'));
     });
+
+    test('mobile CMS booking card places client name cleanly in top header row', () {
+      expect(renderedCss, contains('"client status"'));
+      expect(renderedCss, contains('.cms-cell--client'));
+    });
   });
 }

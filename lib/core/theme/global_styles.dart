@@ -1630,6 +1630,37 @@ List<StyleRule> get globalStyles => [
         backgroundColor: DesignTokens.canvas,
       ),
     ]),
+    css('.cms-cell-stack').styles(
+      display: Display.flex,
+      flexDirection: FlexDirection.column,
+      gap: Gap.all(2.px),
+      raw: {'min-width': '0'},
+    ),
+    css('.cms-client-name').styles(
+      fontSize: 14.5.px,
+      fontWeight: FontWeight.w600,
+      color: DesignTokens.inkPrimary,
+      lineHeight: 1.3.em,
+    ),
+    css('.cms-client-email').styles(
+      fontSize: 12.px,
+      color: DesignTokens.inkMuted,
+      overflow: Overflow.hidden,
+      textOverflow: TextOverflow.ellipsis,
+    ),
+    css('.cms-session-date').styles(
+      fontSize: 13.5.px,
+      fontWeight: FontWeight.w500,
+      color: DesignTokens.inkPrimary,
+    ),
+    css('.cms-session-meta').styles(
+      fontSize: 12.px,
+      color: DesignTokens.inkMuted,
+    ),
+    css('.cms-booking-total').styles(
+      fontWeight: FontWeight.w600,
+      color: DesignTokens.inkPrimary,
+    ),
     css('.cms-calendar-split').styles(
       display: Display.grid,
       gap: Gap.all(24.px),
@@ -2055,7 +2086,7 @@ List<StyleRule> get globalStyles => [
     css('.site-footer .footer-grid').styles(
       raw: {'grid-template-columns': '1fr'},
     ),
-    // Mobile Photographer CMS: transform wide table into crisp vertical cards
+    // Mobile Photographer CMS: native-feeling editorial booking cards
     css('.cms-shell .cms-topbar').styles(
       margin: Margin.only(bottom: 18.px),
     ),
@@ -2070,6 +2101,14 @@ List<StyleRule> get globalStyles => [
     css('.cms-shell .cms-panel').styles(
       padding: Padding.all(16.px),
     ),
+    css('.cms-shell .cms-panel--bookings').styles(
+      padding: Padding.zero,
+      backgroundColor: Colors.transparent,
+      border: Border.none,
+    ),
+    css('.cms-shell .cms-table-wrap').styles(
+      overflow: Overflow.visible,
+    ),
     css('.cms-shell .cms-table thead').styles(
       display: Display.none,
     ),
@@ -2078,44 +2117,109 @@ List<StyleRule> get globalStyles => [
       width: 100.percent,
     ),
     css('.cms-shell .cms-table .cms-booking-row').styles(
-      display: Display.block,
-      backgroundColor: DesignTokens.canvas,
+      display: Display.grid,
+      alignItems: AlignItems.center,
+      backgroundColor: DesignTokens.surface,
       border: Border.all(style: BorderStyle.solid, color: DesignTokens.border, width: 1.px),
-      radius: BorderRadius.circular(14.px),
-      padding: Padding.all(14.px),
-      margin: Margin.only(bottom: 12.px),
+      radius: BorderRadius.circular(16.px),
+      padding: Padding.all(18.px),
+      margin: Margin.only(bottom: 14.px),
+      raw: {
+        'grid-template-columns': 'minmax(0, 1fr) auto',
+        'grid-template-areas':
+            '"client status" "package package" "session session" "ref total" "action action"',
+        'gap': '12px',
+        'box-shadow': '0 4px 18px rgba(31, 27, 24, 0.05)',
+      },
     ),
-    css('.cms-shell .cms-table .cms-booking-row td').styles(
+    css('.cms-shell .cms-table .cms-booking-row:hover').styles(
+      backgroundColor: DesignTokens.surface,
+    ),
+    css('.cms-shell .cms-table .cms-booking-row .cms-cell').styles(
+      padding: Padding.zero,
+      border: Border.none,
+      raw: {'min-width': '0'},
+    ),
+    css('.cms-shell .cms-table .cms-booking-row .cms-cell--client').styles(
+      textAlign: TextAlign.left,
+      raw: {'grid-area': 'client'},
+    ),
+    css('.cms-shell .cms-table .cms-booking-row .cms-client-name').styles(
+      fontSize: 17.px,
+      fontWeight: FontWeight.w600,
+    ),
+    css('.cms-shell .cms-table .cms-booking-row .cms-client-email').styles(
+      fontSize: 12.5.px,
+      whiteSpace: WhiteSpace.noWrap,
+    ),
+    css('.cms-shell .cms-table .cms-booking-row .cms-cell--status').styles(
+      alignSelf: AlignSelf.start,
+      raw: {'grid-area': 'status', 'justify-self': 'end'},
+    ),
+    css('.cms-shell .cms-table .cms-booking-row .cms-cell--package').styles(
       display: Display.flex,
       justifyContent: JustifyContent.spaceBetween,
-      alignItems: AlignItems.center,
+      alignItems: AlignItems.baseline,
       gap: Gap.all(12.px),
-      padding: Padding.symmetric(horizontal: 0.px, vertical: 6.px),
-      border: Border.none,
+      padding: Padding.only(top: 12.px),
+      border: Border.only(
+        top: BorderSide.solid(color: DesignTokens.surfaceWarm, width: 1.px),
+      ),
       textAlign: TextAlign.right,
+      raw: {'grid-area': 'package'},
     ),
-    css('.cms-shell .cms-table .cms-booking-row td::before').styles(
+    css('.cms-shell .cms-table .cms-booking-row .cms-cell--session').styles(
+      display: Display.flex,
+      justifyContent: JustifyContent.spaceBetween,
+      alignItems: AlignItems.start,
+      gap: Gap.all(12.px),
+      textAlign: TextAlign.right,
+      raw: {'grid-area': 'session'},
+    ),
+    css(
+      '.cms-shell .cms-table .cms-booking-row .cms-cell--package::before, '
+      '.cms-shell .cms-table .cms-booking-row .cms-cell--session::before',
+    ).styles(
       fontSize: 11.px,
       fontWeight: FontWeight.w700,
       textTransform: TextTransform.upperCase,
       letterSpacing: 0.08.em,
       color: DesignTokens.inkMuted,
       textAlign: TextAlign.left,
-      raw: {'content': 'attr(data-label)'},
+      raw: {'content': 'attr(data-label)', 'flex-shrink': '0'},
     ),
-    css('.cms-shell .cms-table .cms-booking-row .cms-booking-row__action').styles(
-      display: Display.block,
-      padding: Padding.only(top: 10.px),
-      margin: Margin.only(top: 6.px),
+    css('.cms-shell .cms-table .cms-booking-row .cms-cell-stack--right').styles(
+      alignItems: AlignItems.end,
+      textAlign: TextAlign.right,
+    ),
+    css('.cms-shell .cms-table .cms-booking-row .cms-cell--ref').styles(
+      padding: Padding.only(top: 12.px),
       border: Border.only(
-        top: BorderSide.solid(color: DesignTokens.border, width: 1.px),
+        top: BorderSide.solid(color: DesignTokens.surfaceWarm, width: 1.px),
       ),
+      raw: {'grid-area': 'ref'},
     ),
-    css('.cms-shell .cms-table .cms-booking-row .cms-booking-row__action::before').styles(
-      display: Display.none,
+    css('.cms-shell .cms-table .cms-booking-row .cms-cell--total').styles(
+      padding: Padding.only(top: 12.px),
+      border: Border.only(
+        top: BorderSide.solid(color: DesignTokens.surfaceWarm, width: 1.px),
+      ),
+      textAlign: TextAlign.right,
+      raw: {'grid-area': 'total', 'justify-self': 'end'},
+    ),
+    css('.cms-shell .cms-table .cms-booking-row .cms-booking-total').styles(
+      fontFamily: DesignTokens.serifFont,
+      fontSize: 22.px,
+      fontWeight: FontWeight.w600,
+      color: DesignTokens.inkPrimary,
+    ),
+    css('.cms-shell .cms-table .cms-booking-row .cms-cell--action').styles(
+      padding: Padding.only(top: 4.px),
+      raw: {'grid-area': 'action'},
     ),
     css('.cms-shell .cms-inspect-btn').styles(
       width: 100.percent,
+      minHeight: 44.px,
     ),
     css('.cms-shell .cms-list-row').styles(
       flexWrap: FlexWrap.wrap,

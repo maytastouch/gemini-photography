@@ -165,7 +165,7 @@ class _CmsDashboardState extends State<CmsDashboard> {
   Component _buildBookingsPanel(CmsController controller) {
     final bookings = controller.filteredBookings;
 
-    return section(classes: 'cms-panel', [
+    return section(classes: 'cms-panel cms-panel--bookings', [
       div(classes: 'cms-toolbar', [
         div(classes: 'filter-bar', styles: const Styles(margin: Margin.zero), [
           button(
@@ -225,62 +225,57 @@ class _CmsDashboardState extends State<CmsDashboard> {
 
   Component _buildBookingRow(Booking booking, CmsController controller) {
     return tr(classes: 'cms-booking-row', [
+      td(classes: 'cms-cell cms-cell--ref', [
+        span(classes: 'confirmation-ref', [Component.text(booking.referenceCode)]),
+      ]),
+      td(classes: 'cms-cell cms-cell--client', [
+        div(classes: 'cms-cell-stack', [
+          div(classes: 'cms-client-name', [Component.text(booking.clientName)]),
+          div(classes: 'cms-client-email', [Component.text(booking.clientEmail)]),
+        ]),
+      ]),
       td(
-        attributes: const {'data-label': 'Reference'},
+        classes: 'cms-cell cms-cell--package',
+        attributes: const {'data-label': 'Package'},
         [
-          span(classes: 'confirmation-ref', [Component.text(booking.referenceCode)]),
+          span(classes: 'cms-cell-value', [Component.text(booking.packageTitle)]),
         ],
       ),
       td(
-        attributes: const {'data-label': 'Client'},
-        [
-          div(styles: const Styles(fontWeight: FontWeight.w600), [
-            Component.text(booking.clientName),
-          ]),
-          div(styles: Styles(fontSize: 12.px, color: const Color('#8A7F75')), [
-            Component.text(booking.clientEmail),
-          ]),
-        ],
-      ),
-      td(attributes: const {'data-label': 'Package'}, [Component.text(booking.packageTitle)]),
-      td(
+        classes: 'cms-cell cms-cell--session',
         attributes: const {'data-label': 'Session'},
         [
-          div([Component.text(DateFormatter.formatShortDate(booking.date))]),
-          div(styles: Styles(fontSize: 12.px, color: const Color('#8A7F75')), [
-            Component.text(
-              '${booking.timeSlotLabel} · ${DateFormatter.formatDuration(booking.durationMinutes)}',
-            ),
+          div(classes: 'cms-cell-stack cms-cell-stack--right', [
+            div(classes: 'cms-session-date', [
+              Component.text(DateFormatter.formatShortDate(booking.date)),
+            ]),
+            div(classes: 'cms-session-meta', [
+              Component.text(
+                '${booking.timeSlotLabel} · ${DateFormatter.formatDuration(booking.durationMinutes)}',
+              ),
+            ]),
           ]),
         ],
       ),
-      td(
-        attributes: const {'data-label': 'Total (NAD)'},
-        [
-          strong([Component.text(CurrencyFormatter.formatNad(booking.totalPriceCents))]),
-        ],
-      ),
-      td(
-        attributes: const {'data-label': 'Status'},
-        [
-          span(classes: 'status-badge status-badge--${booking.status.name}', [
-            Component.text(booking.status.label),
-          ]),
-        ],
-      ),
-      td(
-        attributes: const {'data-label': ''},
-        classes: 'cms-booking-row__action',
-        [
-          button(
-            key: ValueKey('cms-inspect-${booking.id}'),
-            type: ButtonType.button,
-            classes: 'btn btn--outline btn--sm cms-inspect-btn',
-            onClick: () => controller.selectBooking(booking.id),
-            [const Component.text('Inspect Brief')],
-          ),
-        ],
-      ),
+      td(classes: 'cms-cell cms-cell--total', [
+        strong(classes: 'cms-booking-total', [
+          Component.text(CurrencyFormatter.formatNad(booking.totalPriceCents)),
+        ]),
+      ]),
+      td(classes: 'cms-cell cms-cell--status', [
+        span(classes: 'status-badge status-badge--${booking.status.name}', [
+          Component.text(booking.status.label),
+        ]),
+      ]),
+      td(classes: 'cms-cell cms-cell--action', [
+        button(
+          key: ValueKey('cms-inspect-${booking.id}'),
+          type: ButtonType.button,
+          classes: 'btn btn--primary btn--sm cms-inspect-btn',
+          onClick: () => controller.selectBooking(booking.id),
+          [const Component.text('Inspect Brief →')],
+        ),
+      ]),
     ]);
   }
 

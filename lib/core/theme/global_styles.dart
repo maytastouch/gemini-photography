@@ -826,11 +826,17 @@ List<StyleRule> get globalStyles => [
       css('&.cal-day--today').styles(
         border: Border.all(style: BorderStyle.solid, color: DesignTokens.borderStrong, width: 1.px),
       ),
-      css('&.cal-day--selected, &.cal-day--selected:hover, &.cal-day--selected:focus-visible').styles(
+      css(
+        '&.cal-day--selected, &.cal-day--selected:hover, &.cal-day--selected:active, &.cal-day--selected:focus-visible',
+      ).styles(
         backgroundColor: DesignTokens.obsidian,
         border: Border.all(style: BorderStyle.solid, color: DesignTokens.obsidian, width: 1.px),
         color: DesignTokens.boneText,
         fontWeight: FontWeight.w600,
+        raw: {'box-shadow': '0 4px 12px rgba(27, 24, 21, 0.24)'},
+      ),
+      css('&.cal-day--selected span').styles(
+        color: DesignTokens.boneText,
       ),
       css('&.cal-day--disabled').styles(
         color: DesignTokens.inkMuted,
@@ -905,13 +911,17 @@ List<StyleRule> get globalStyles => [
         backgroundColor: DesignTokens.surface,
         color: DesignTokens.inkPrimary,
       ),
-      css('&.slot-btn--selected, &.slot-btn--selected:hover, &.slot-btn--selected:focus-visible')
-          .styles(
-            backgroundColor: DesignTokens.accent,
-            border: Border.all(style: BorderStyle.solid, color: DesignTokens.accent, width: 1.5.px),
-            color: DesignTokens.surface,
-            raw: {'box-shadow': '0 6px 16px rgba(154, 91, 64, 0.28)'},
-          ),
+      css(
+        '&.slot-btn--selected, &.slot-btn--selected:hover, &.slot-btn--selected:active, &.slot-btn--selected:focus-visible',
+      ).styles(
+        backgroundColor: DesignTokens.accent,
+        border: Border.all(style: BorderStyle.solid, color: DesignTokens.accent, width: 1.5.px),
+        color: DesignTokens.surface,
+        raw: {'box-shadow': '0 6px 16px rgba(154, 91, 64, 0.28)'},
+      ),
+      css('&.slot-btn--selected span').styles(
+        color: DesignTokens.surface,
+      ),
       css('&.slot-btn--booked').styles(
         backgroundColor: DesignTokens.surfaceWarm,
         color: DesignTokens.inkMuted,
@@ -1429,11 +1439,13 @@ List<StyleRule> get globalStyles => [
         textAlign: TextAlign.left,
         raw: {'transition': 'all 150ms ease'},
       ),
-      css('&:hover').styles(
+      css('&:hover:not(.cms-nav-btn--active)').styles(
         backgroundColor: DesignTokens.obsidianSoft,
         color: DesignTokens.boneText,
       ),
-      css('&.cms-nav-btn--active').styles(
+      css(
+        '&.cms-nav-btn--active, &.cms-nav-btn--active:hover, &.cms-nav-btn--active:active',
+      ).styles(
         backgroundColor: DesignTokens.accent,
         color: DesignTokens.surface,
         fontWeight: FontWeight.w600,
@@ -1739,6 +1751,11 @@ List<StyleRule> get globalStyles => [
     ),
     css('.booking-card').styles(
       padding: Padding.all(18.px),
+    ),
+    css('.booking-card__head').styles(
+      flexDirection: FlexDirection.column,
+      alignItems: AlignItems.start,
+      gap: Gap.all(6.px),
     ),
     css('.summary-card').styles(
       padding: Padding.all(20.px),

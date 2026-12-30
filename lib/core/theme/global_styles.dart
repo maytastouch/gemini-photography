@@ -819,15 +819,16 @@ List<StyleRule> get globalStyles => [
         cursor: Cursor.pointer,
         raw: {'transition': 'all 140ms ease'},
       ),
-      css('&:hover:not(:disabled)').styles(
+      css('&:hover:not(:disabled):not(.cal-day--selected)').styles(
         backgroundColor: DesignTokens.surface,
         border: Border.all(style: BorderStyle.solid, color: DesignTokens.accent, width: 1.px),
       ),
       css('&.cal-day--today').styles(
         border: Border.all(style: BorderStyle.solid, color: DesignTokens.borderStrong, width: 1.px),
       ),
-      css('&.cal-day--selected').styles(
+      css('&.cal-day--selected, &.cal-day--selected:hover, &.cal-day--selected:focus-visible').styles(
         backgroundColor: DesignTokens.obsidian,
+        border: Border.all(style: BorderStyle.solid, color: DesignTokens.obsidian, width: 1.px),
         color: DesignTokens.boneText,
         fontWeight: FontWeight.w600,
       ),
@@ -899,15 +900,18 @@ List<StyleRule> get globalStyles => [
         cursor: Cursor.pointer,
         raw: {'transition': 'all 140ms ease'},
       ),
-      css('&:hover:not(:disabled)').styles(
+      css('&:hover:not(:disabled):not(.slot-btn--selected)').styles(
         border: Border.all(style: BorderStyle.solid, color: DesignTokens.accent, width: 1.px),
         backgroundColor: DesignTokens.surface,
+        color: DesignTokens.inkPrimary,
       ),
-      css('&.slot-btn--selected').styles(
-        backgroundColor: DesignTokens.accent,
-        border: Border.all(style: BorderStyle.solid, color: DesignTokens.accent, width: 1.px),
-        color: DesignTokens.surface,
-      ),
+      css('&.slot-btn--selected, &.slot-btn--selected:hover, &.slot-btn--selected:focus-visible')
+          .styles(
+            backgroundColor: DesignTokens.accent,
+            border: Border.all(style: BorderStyle.solid, color: DesignTokens.accent, width: 1.5.px),
+            color: DesignTokens.surface,
+            raw: {'box-shadow': '0 6px 16px rgba(154, 91, 64, 0.28)'},
+          ),
       css('&.slot-btn--booked').styles(
         backgroundColor: DesignTokens.surfaceWarm,
         color: DesignTokens.inkMuted,
@@ -1115,11 +1119,11 @@ List<StyleRule> get globalStyles => [
       cursor: Cursor.pointer,
       raw: {'transition': 'all 160ms ease'},
     ),
-    css('&:hover').styles(
+    css('&:hover:not(.filter-pill--active)').styles(
       border: Border.all(style: BorderStyle.solid, color: DesignTokens.inkPrimary, width: 1.px),
       color: DesignTokens.inkPrimary,
     ),
-    css('&.filter-pill--active').styles(
+    css('&.filter-pill--active, &.filter-pill--active:hover').styles(
       backgroundColor: DesignTokens.obsidian,
       border: Border.all(style: BorderStyle.solid, color: DesignTokens.obsidian, width: 1.px),
       color: DesignTokens.boneText,

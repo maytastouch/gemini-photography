@@ -190,7 +190,13 @@ class _BookingSectionState extends State<BookingSection> {
                   [
                     span([Component.text(slot.label)]),
                     span(classes: 'slot-btn__sub', [
-                      Component.text(slot.isAvailable ? 'Available' : 'Booked'),
+                      Component.text(
+                        !slot.isAvailable
+                            ? 'Booked'
+                            : controller.selectedTimeSlot == slot.label
+                            ? '✓ Selected'
+                            : 'Available',
+                      ),
                     ]),
                   ],
                 ),

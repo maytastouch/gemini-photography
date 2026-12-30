@@ -22,6 +22,11 @@ void main() {
       expect(find.text('Reserve Your Session'), findsOneComponent);
       expect(find.text('N\$5,500'), findsComponents);
 
+      // Select a specific time slot and verify it stays clearly labeled as selected
+      await tester.click(find.byKey(const ValueKey('slot-13:30')));
+      expect(find.text('13:30'), findsComponents);
+      expect(find.text('✓ Selected'), findsOneComponent);
+
       // Toggle an add-on (+N$1,100 -> N$6,600)
       await tester.click(find.byKey(const ValueKey('addon-toggle-addon-rush')));
       expect(find.text('N\$6,600'), findsComponents);

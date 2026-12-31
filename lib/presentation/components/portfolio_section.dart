@@ -68,13 +68,18 @@ class _PortfolioSectionState extends State<PortfolioSection> {
 
   Component _buildCard(PortfolioItem item, PortfolioController controller) {
     final asset = AssetRegistry.resolve(item.imageAssetKey);
+    final src = controller.resolveImageSrc(item);
     return button(
       key: ValueKey('portfolio-card-${item.id}'),
       type: ButtonType.button,
       classes: 'portfolio-card',
       onClick: () => controller.openLightbox(item),
       [
-        img(src: asset.src, alt: asset.alt, classes: 'portfolio-card__img'),
+        img(
+          src: src,
+          alt: item.title.isNotEmpty ? item.title : asset.alt,
+          classes: 'portfolio-card__img',
+        ),
         div(classes: 'portfolio-card__meta', [
           div(classes: 'portfolio-card__title', [Component.text(item.title)]),
           div(classes: 'portfolio-card__sub', [
@@ -87,6 +92,7 @@ class _PortfolioSectionState extends State<PortfolioSection> {
 
   Component _buildLightbox(PortfolioItem item, PortfolioController controller) {
     final asset = AssetRegistry.resolve(item.imageAssetKey);
+    final src = controller.resolveImageSrc(item);
     final index = (controller.activeLightboxIndex ?? 0) + 1;
     final total = controller.filteredItems.length;
 
@@ -96,7 +102,11 @@ class _PortfolioSectionState extends State<PortfolioSection> {
       [
         div(classes: 'lightbox-dialog', [
           div(classes: 'lightbox-media', [
-            img(src: asset.src, alt: asset.alt, classes: 'lightbox-img'),
+            img(
+              src: src,
+              alt: item.title.isNotEmpty ? item.title : asset.alt,
+              classes: 'lightbox-img',
+            ),
           ]),
           div(classes: 'lightbox-info', [
             div([

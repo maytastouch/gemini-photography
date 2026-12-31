@@ -9,6 +9,7 @@ import '../../../domain/entities/studio_special.dart';
 import '../../state/cms_controller.dart';
 import '../calendar_widget.dart';
 import 'cms_booking_drawer.dart';
+import 'cms_media_panel.dart';
 
 /// Photographer's internal CMS dashboard for managing client bookings,
 /// blocking unavailable dates, running discounts/specials, and studio controls.
@@ -70,6 +71,7 @@ class _CmsDashboardState extends State<CmsDashboard> {
           CmsTab.bookings => _buildBookingsPanel(controller),
           CmsTab.calendar => _buildCalendarAndBlackoutsPanel(controller),
           CmsTab.specials => _buildSpecialsPanel(controller),
+          CmsTab.media => CmsMediaPanel(controller: controller),
           CmsTab.clients => _buildClientsPanel(controller),
           CmsTab.studio => _buildStudioControlsPanel(controller),
         },

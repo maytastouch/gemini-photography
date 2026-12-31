@@ -15,11 +15,13 @@ class BookingSection extends StatefulComponent {
   const BookingSection({
     required this.controller,
     required this.onOpenCms,
+    this.resolveImageSrc,
     super.key,
   });
 
   final BookingController controller;
   final VoidCallback onOpenCms;
+  final String Function(String assetKey)? resolveImageSrc;
 
   @override
   State<BookingSection> createState() => _BookingSectionState();
@@ -305,10 +307,11 @@ class _BookingSectionState extends State<BookingSection> {
   Component _buildStickySummaryCard(BookingController controller) {
     final pkg = controller.selectedPackage;
     final asset = AssetRegistry.resolve(pkg.imageAssetKey);
+    final thumbSrc = component.resolveImageSrc?.call(pkg.imageAssetKey) ?? asset.src;
 
     return aside(classes: 'summary-card', [
       div(classes: 'summary-card__preview', [
-        img(src: asset.src, alt: asset.alt, classes: 'summary-card__thumb'),
+        img(src: thumbSrc, alt: asset.alt, classes: 'summary-card__thumb'),
         div([
           const span(classes: 'eyebrow', [Component.text('BOOKING SUMMARY · NAD')]),
           h3(styles: Styles(fontSize: 22.px), [Component.text(pkg.title)]),

@@ -1,6 +1,7 @@
 import 'package:jaspr/dom.dart';
 import 'package:jaspr/jaspr.dart';
 
+import '../../core/config/asset_registry.dart';
 import '../components/booking_section.dart';
 import '../components/faq_section.dart';
 import '../components/footer_section.dart';
@@ -72,6 +73,7 @@ class _StorefrontPageState extends State<StorefrontPage> {
         ]),
       main_([
         HeroSection(
+          heroImageSrc: deps.studioContentRepository.resolveImageSrc(AssetRegistry.heroPrimary.key),
           acceptingBookings: settings.acceptingBookings,
           depositPercentage: settings.depositPercentage,
         ),
@@ -79,10 +81,12 @@ class _StorefrontPageState extends State<StorefrontPage> {
           packages: booking.visiblePackages,
           selectedPackageId: booking.selectedPackage.id,
           activeSpecials: activeSpecials,
+          resolveImageSrc: deps.studioContentRepository.resolveImageSrc,
           onSelectPackage: booking.selectPackage,
         ),
         BookingSection(
           controller: booking,
+          resolveImageSrc: deps.studioContentRepository.resolveImageSrc,
           onOpenCms: component.onOpenCms,
         ),
         PortfolioSection(controller: deps.portfolioController),

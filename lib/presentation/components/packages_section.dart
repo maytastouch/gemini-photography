@@ -16,6 +16,7 @@ class PackagesSection extends StatelessComponent {
     required this.selectedPackageId,
     required this.onSelectPackage,
     this.activeSpecials = const [],
+    this.resolveImageSrc,
     super.key,
   });
 
@@ -23,6 +24,7 @@ class PackagesSection extends StatelessComponent {
   final String selectedPackageId;
   final void Function(PhotographyPackage package) onSelectPackage;
   final List<StudioSpecial> activeSpecials;
+  final String Function(String assetKey)? resolveImageSrc;
 
   StudioSpecial? _bestSpecialFor(PhotographyPackage pkg) {
     StudioSpecial? best;
@@ -59,6 +61,7 @@ class PackagesSection extends StatelessComponent {
 
   Component _buildPackageCard(PhotographyPackage pkg) {
     final asset = AssetRegistry.resolve(pkg.imageAssetKey);
+    final imgSrc = resolveImageSrc?.call(pkg.imageAssetKey) ?? asset.src;
     final isSelected = pkg.id == selectedPackageId;
     final special = _bestSpecialFor(pkg);
     final effectiveCents = special?.applyDiscountCents(pkg.priceCents) ?? pkg.priceCents;
@@ -71,7 +74,7 @@ class PackagesSection extends StatelessComponent {
 
     return article(classes: cardClasses, [
       div(classes: 'package-card__media', [
-        img(src: asset.src, alt: asset.alt, classes: 'package-card__img'),
+        img(src: imgSrc, alt: asset.alt, classes: 'package-card__img'),
         if (pkg.isPopular)
           const span(classes: 'package-card__badge', [Component.text('Most Requested')]),
         if (special != null)

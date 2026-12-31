@@ -1760,6 +1760,157 @@ List<StyleRule> get globalStyles => [
     fontSize: 12.px,
     fontWeight: FontWeight.w600,
   ),
+  css('.cms-toast').styles(
+    padding: Padding.symmetric(horizontal: 16.px, vertical: 12.px),
+    radius: BorderRadius.circular(12.px),
+    backgroundColor: DesignTokens.successSoft,
+    border: Border.all(style: BorderStyle.solid, color: DesignTokens.success, width: 1.px),
+    color: DesignTokens.success,
+    fontSize: 13.5.px,
+    fontWeight: FontWeight.w600,
+  ),
+  css('.cms-media-slots-grid').styles(
+    display: Display.grid,
+    gap: Gap.all(18.px),
+    raw: {'grid-template-columns': 'repeat(2, minmax(0, 1fr))'},
+  ),
+  css('.cms-media-gallery-grid').styles(
+    display: Display.grid,
+    gap: Gap.all(18.px),
+    raw: {'grid-template-columns': 'repeat(3, minmax(0, 1fr))'},
+  ),
+  css('.cms-media-card', [
+    css('&').styles(
+      display: Display.flex,
+      flexDirection: FlexDirection.column,
+      backgroundColor: DesignTokens.canvas,
+      border: Border.all(style: BorderStyle.solid, color: DesignTokens.border, width: 1.px),
+      radius: BorderRadius.circular(14.px),
+      overflow: Overflow.hidden,
+    ),
+    css('.cms-media-card__thumb-wrap').styles(
+      position: const Position.relative(),
+      backgroundColor: DesignTokens.surfaceWarm,
+      overflow: Overflow.hidden,
+    ),
+    css('.cms-media-card__thumb').styles(
+      width: 100.percent,
+      raw: {'aspect-ratio': '4 / 3', 'object-fit': 'cover', 'object-position': 'center 20%'},
+    ),
+    css('.cms-media-card__ratio').styles(
+      position: Position.absolute(top: 10.px, left: 10.px),
+      padding: Padding.symmetric(horizontal: 10.px, vertical: 4.px),
+      radius: BorderRadius.circular(999.px),
+      color: DesignTokens.boneText,
+      fontSize: 11.px,
+      fontWeight: FontWeight.w600,
+      raw: {'background': 'rgba(27, 24, 21, 0.78)', 'backdrop-filter': 'blur(6px)'},
+    ),
+    css('.cms-media-card__custom').styles(
+      position: Position.absolute(top: 10.px, right: 10.px),
+      padding: Padding.symmetric(horizontal: 10.px, vertical: 4.px),
+      radius: BorderRadius.circular(999.px),
+      backgroundColor: DesignTokens.accent,
+      color: DesignTokens.surface,
+      fontSize: 11.px,
+      fontWeight: FontWeight.w700,
+    ),
+    css('.cms-media-card__body').styles(
+      display: Display.flex,
+      flexDirection: FlexDirection.column,
+      gap: Gap.all(12.px),
+      padding: Padding.all(16.px),
+    ),
+    css('.cms-media-card__actions').styles(
+      display: Display.flex,
+      flexWrap: FlexWrap.wrap,
+      gap: Gap.all(8.px),
+    ),
+  ]),
+  css('.cms-file-trigger').styles(
+    position: const Position.relative(),
+    cursor: Cursor.pointer,
+  ),
+  css('.cms-file-input').styles(
+    display: Display.none,
+  ),
+  css('.cms-upload-box', [
+    css('&').styles(
+      display: Display.flex,
+      flexDirection: FlexDirection.column,
+      gap: Gap.all(14.px),
+      padding: Padding.all(18.px),
+      radius: BorderRadius.circular(14.px),
+      backgroundColor: DesignTokens.canvas,
+      border: Border.all(
+        style: BorderStyle.dashed,
+        color: DesignTokens.borderStrong,
+        width: 1.5.px,
+      ),
+    ),
+    css('.cms-upload-box__preview').styles(
+      width: 100.percent,
+      radius: BorderRadius.circular(10.px),
+      raw: {'aspect-ratio': '4 / 3', 'object-fit': 'cover', 'object-position': 'center 20%'},
+    ),
+    css('.cms-upload-box__empty').styles(
+      display: Display.flex,
+      flexDirection: FlexDirection.column,
+      alignItems: AlignItems.center,
+      justifyContent: JustifyContent.center,
+      gap: Gap.all(6.px),
+      padding: Padding.symmetric(horizontal: 16.px, vertical: 28.px),
+      textAlign: TextAlign.center,
+    ),
+    css('.cms-upload-box__icon').styles(
+      display: Display.inlineFlex,
+      alignItems: AlignItems.center,
+      justifyContent: JustifyContent.center,
+      width: 44.px,
+      height: 44.px,
+      radius: BorderRadius.circular(999.px),
+      backgroundColor: DesignTokens.accentSoft,
+      color: DesignTokens.accent,
+      fontSize: 22.px,
+      fontWeight: FontWeight.w600,
+    ),
+    css('.cms-upload-presets').styles(
+      display: Display.flex,
+      flexDirection: FlexDirection.column,
+      gap: Gap.all(8.px),
+    ),
+  ]),
+  css('.cms-preset-strip').styles(
+    display: Display.flex,
+    gap: Gap.all(8.px),
+    padding: Padding.only(top: 4.px, bottom: 2.px),
+    raw: {
+      'overflow-x': 'auto',
+      '-webkit-overflow-scrolling': 'touch',
+      'scrollbar-width': 'none',
+    },
+  ),
+  css('.cms-preset-thumb', [
+    css('&').styles(
+      padding: Padding.zero,
+      width: 56.px,
+      height: 56.px,
+      radius: BorderRadius.circular(10.px),
+      overflow: Overflow.hidden,
+      border: Border.all(style: BorderStyle.solid, color: DesignTokens.border, width: 2.px),
+      backgroundColor: DesignTokens.surfaceWarm,
+      cursor: Cursor.pointer,
+      raw: {'flex-shrink': '0'},
+    ),
+    css('&.cms-preset-thumb--active').styles(
+      border: Border.all(style: BorderStyle.solid, color: DesignTokens.accent, width: 2.5.px),
+    ),
+    css('img').styles(
+      width: 100.percent,
+      height: 100.percent,
+      raw: {'object-fit': 'cover', 'object-position': 'center 20%'},
+    ),
+  ]),
 
   // Status badges
   css('.status-badge').styles(
@@ -1924,6 +2075,9 @@ List<StyleRule> get globalStyles => [
     ),
     css('.cms-shell .cms-clients-grid').styles(
       raw: {'grid-template-columns': '1fr'},
+    ),
+    css('.cms-media-gallery-grid').styles(
+      raw: {'grid-template-columns': 'repeat(2, minmax(0, 1fr))'},
     ),
   ]),
   css.media(MediaQuery.screen(maxWidth: 820.px), [
@@ -2223,6 +2377,9 @@ List<StyleRule> get globalStyles => [
     ),
     css('.cms-shell .cms-list-row').styles(
       flexWrap: FlexWrap.wrap,
+    ),
+    css('.cms-media-slots-grid, .cms-media-gallery-grid').styles(
+      raw: {'grid-template-columns': '1fr'},
     ),
     css('.drawer-backdrop .drawer-panel').styles(
       maxWidth: 100.percent,

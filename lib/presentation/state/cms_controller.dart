@@ -1,12 +1,17 @@
+import '../../core/config/asset_registry.dart';
 import '../../core/utils/date_formatter.dart';
+import '../../data/datasources/mock_studio_seed.dart';
+import '../../data/repositories/in_memory_studio_content_repository.dart';
 import '../../data/repositories/in_memory_studio_settings_repository.dart';
 import '../../domain/entities/blocked_date.dart';
 import '../../domain/entities/booking.dart';
 import '../../domain/entities/photography_package.dart';
+import '../../domain/entities/portfolio_item.dart';
 import '../../domain/entities/studio_settings.dart';
 import '../../domain/entities/studio_special.dart';
 import '../../domain/repositories/booking_repository.dart';
 import '../../domain/repositories/package_repository.dart';
+import '../../domain/repositories/studio_content_repository.dart';
 import '../../domain/repositories/studio_settings_repository.dart';
 import '../../domain/usecases/update_booking_status.dart';
 import 'listenable_state.dart';
@@ -16,12 +21,32 @@ enum CmsTab {
   bookings('Bookings'),
   calendar('Availability'),
   specials('Specials'),
+  media('Media'),
   clients('Clients'),
   studio('Studio');
 
   const CmsTab(this.label);
 
   final String label;
+}
+
+/// Describes a replaceable featured photo slot on the public storefront.
+class SiteMediaSlot {
+  const SiteMediaSlot({
+    required this.assetKey,
+    required this.title,
+    required this.subtitle,
+    required this.recommendedRatio,
+    required this.currentSrc,
+    required this.hasOverride,
+  });
+
+  final String assetKey;
+  final String title;
+  final String subtitle;
+  final String recommendedRatio;
+  final String currentSrc;
+  final bool hasOverride;
 }
 
 /// Aggregated studio KPI metrics for the CMS header row.
@@ -34,6 +59,7 @@ class CmsStudioStats {
     required this.uniqueClientCount,
     required this.activeSpecialsCount,
     required this.blockedDatesCount,
+    required this.portfolioPhotoCount,
   });
 
   final int totalBookings;
@@ -43,6 +69,7 @@ class CmsStudioStats {
   final int uniqueClientCount;
   final int activeSpecialsCount;
   final int blockedDatesCount;
+  final int portfolioPhotoCount;
 }
 
 /// Aggregated client profile derived from studio bookings.
@@ -72,11 +99,19 @@ class CmsController extends ListenableState {
     required BookingRepository bookingRepository,
     required UpdateBookingStatus updateBookingStatus,
     StudioSettingsRepository? studioSettingsRepository,
+    StudioContentRepository? studioContentRepository,
     PackageRepository? packageRepository,
     DateTime Function()? clock,
   }) : _bookingRepository = bookingRepository,
        _updateBookingStatus = updateBookingStatus,
        _studioSettingsRepository = studioSettingsRepository ?? InMemoryStudioSettingsRepository(),
+       _studioContentRepository =
+           studioContentRepository ??
+           InMemoryStudioContentRepository(
+             portfolioItems: MockStudioSeed.portfolioItems,
+             testimonials: MockStudioSeed.testimonials,
+             faqItems: MockStudioSeed.faqItems,
+           ),
        packages = packageRepository?.getPackages() ?? const [] {
     final today = DateFormatter.dateOnly((clock ?? DateTime.now)());
     _focusedMonth = DateTime(today.year, today.month, 1);
@@ -86,6 +121,7 @@ class CmsController extends ListenableState {
   final BookingRepository _bookingRepository;
   final UpdateBookingStatus _updateBookingStatus;
   final StudioSettingsRepository _studioSettingsRepository;
+  final StudioContentRepository _studioContentRepository;
   final List<PhotographyPackage> packages;
 
   CmsTab _activeTab = CmsTab.bookings;
@@ -105,6 +141,15 @@ class CmsController extends ListenableState {
   // Draft reason when blocking a date
   String _blockReason = '';
 
+  // Media manager draft & quick-picker state
+  String? _activeLibraryPickerKey;
+  String _newPhotoTitle = '';
+  PortfolioCategory _newPhotoCategory = PortfolioCategory.portraits;
+  String _newPhotoLocation = 'Windhoek';
+  String _newPhotoCaption = '';
+  String _newPhotoSrc = '';
+  String? _mediaStatusBanner;
+
   CmsTab get activeTab => _activeTab;
   BookingStatus? get statusFilter => _statusFilter;
   String get searchQuery => _searchQuery;
@@ -118,10 +163,44 @@ class CmsController extends ListenableState {
   String get newSpecialValidUntil => _newSpecialValidUntil;
   String get blockReason => _blockReason;
 
+  String? get activeLibraryPickerKey => _activeLibraryPickerKey;
+  String get newPhotoTitle => _newPhotoTitle;
+  PortfolioCategory get newPhotoCategory => _newPhotoCategory;
+  String get newPhotoLocation => _newPhotoLocation;
+  String get newPhotoCaption => _newPhotoCaption;
+  String get newPhotoSrc => _newPhotoSrc;
+  String? get mediaStatusBanner => _mediaStatusBanner;
+
   List<Booking> get allBookings => _bookingRepository.getAllBookings();
   List<StudioSpecial> get specials => _studioSettingsRepository.getSpecials();
   List<BlockedDate> get blockedDates => _studioSettingsRepository.getBlockedDates();
   StudioSettings get settings => _studioSettingsRepository.getSettings();
+  List<PortfolioItem> get portfolioItems => _studioContentRepository.getPortfolioItems();
+
+  String resolvePortfolioImageSrc(PortfolioItem item) =>
+      _studioContentRepository.resolvePortfolioImageSrc(item);
+
+  List<StudioAsset> get studioLibraryPresets => AssetRegistry.portfolio.values.toList();
+
+  List<SiteMediaSlot> get siteMediaSlots => [
+    SiteMediaSlot(
+      assetKey: AssetRegistry.heroPrimary.key,
+      title: 'Hero Feature Photo',
+      subtitle: 'Main top-of-page showcase image',
+      recommendedRatio: '4:5 Portrait',
+      currentSrc: _studioContentRepository.resolveImageSrc(AssetRegistry.heroPrimary.key),
+      hasOverride: _studioContentRepository.hasImageOverride(AssetRegistry.heroPrimary.key),
+    ),
+    for (final pkg in packages)
+      SiteMediaSlot(
+        assetKey: pkg.imageAssetKey,
+        title: pkg.title,
+        subtitle: 'Package card & booking preview cover',
+        recommendedRatio: '4:3 Cover',
+        currentSrc: _studioContentRepository.resolveImageSrc(pkg.imageAssetKey),
+        hasOverride: _studioContentRepository.hasImageOverride(pkg.imageAssetKey),
+      ),
+  ];
 
   bool get isSelectedDateBlocked => _studioSettingsRepository.isDateBlocked(_selectedCalendarDate);
   BlockedDate? get selectedBlockedDate =>
@@ -176,6 +255,7 @@ class CmsController extends ListenableState {
       uniqueClientCount: uniqueEmails.length,
       activeSpecialsCount: specials.where((s) => s.isActive).length,
       blockedDatesCount: blockedDates.length,
+      portfolioPhotoCount: portfolioItems.length,
     );
   }
 
@@ -324,6 +404,93 @@ class CmsController extends ListenableState {
     notifyListeners();
   }
 
+  // --- Website Photos & Portfolio Media Manager ---
+  void toggleLibraryPicker(String key) {
+    _activeLibraryPickerKey = _activeLibraryPickerKey == key ? null : key;
+    notifyListeners();
+  }
+
+  void replaceSiteImage(String assetKey, String imageSrc) {
+    _studioContentRepository.replaceSiteImage(assetKey, imageSrc);
+    _activeLibraryPickerKey = null;
+    _mediaStatusBanner = 'Updated live website photo — visible immediately on the storefront.';
+    notifyListeners();
+  }
+
+  void resetSiteImage(String assetKey) {
+    _studioContentRepository.resetSiteImage(assetKey);
+    _activeLibraryPickerKey = null;
+    _mediaStatusBanner = 'Restored default studio photo.';
+    notifyListeners();
+  }
+
+  void setNewPhotoTitle(String value) {
+    _newPhotoTitle = value;
+  }
+
+  void setNewPhotoCategory(PortfolioCategory category) {
+    if (category == PortfolioCategory.all) return;
+    _newPhotoCategory = category;
+    notifyListeners();
+  }
+
+  void setNewPhotoLocation(String value) {
+    _newPhotoLocation = value;
+  }
+
+  void setNewPhotoCaption(String value) {
+    _newPhotoCaption = value;
+  }
+
+  void setNewPhotoSrc(String value) {
+    _newPhotoSrc = value;
+    notifyListeners();
+  }
+
+  void addPortfolioPhoto() {
+    final chosenSrc = _newPhotoSrc.trim().isNotEmpty
+        ? _newPhotoSrc.trim()
+        : AssetRegistry.heroPrimary.src;
+    final title = _newPhotoTitle.trim().isEmpty ? 'New Studio Feature' : _newPhotoTitle.trim();
+    final location = _newPhotoLocation.trim().isEmpty ? 'Windhoek' : _newPhotoLocation.trim();
+    final caption = _newPhotoCaption.trim().isEmpty
+        ? 'Freshly published from Gemini Photography Studio CMS.'
+        : _newPhotoCaption.trim();
+
+    final id = 'pf-${DateTime.now().microsecondsSinceEpoch}';
+    _studioContentRepository.addPortfolioItem(
+      PortfolioItem(
+        id: id,
+        title: title,
+        category: _newPhotoCategory,
+        location: location,
+        year: '${DateTime.now().year}',
+        caption: caption,
+        imageAssetKey: 'portfolio_1',
+        customImageUrl: chosenSrc,
+      ),
+    );
+
+    _newPhotoTitle = '';
+    _newPhotoCaption = '';
+    _newPhotoSrc = '';
+    _mediaStatusBanner = 'Added "$title" to the public Portfolio Gallery.';
+    notifyListeners();
+  }
+
+  void replacePortfolioPhoto(String itemId, String imageSrc) {
+    _studioContentRepository.replacePortfolioImage(itemId, imageSrc);
+    _activeLibraryPickerKey = null;
+    _mediaStatusBanner = 'Replaced portfolio photo on the live storefront.';
+    notifyListeners();
+  }
+
+  void removePortfolioPhoto(String itemId) {
+    _studioContentRepository.removePortfolioItem(itemId);
+    _mediaStatusBanner = 'Removed photo from the public Portfolio Gallery.';
+    notifyListeners();
+  }
+
   // --- Blackout / Unavailable Dates ---
   void setBlockReason(String reason) {
     _blockReason = reason;
@@ -380,7 +547,6 @@ class CmsController extends ListenableState {
     if (hidden.contains(packageId)) {
       hidden.remove(packageId);
     } else if (packages.length - hidden.length > 1) {
-      // Keep at least one package visible on storefront
       hidden.add(packageId);
     }
     _studioSettingsRepository.updateSettings(settings.copyWith(hiddenPackageIds: hidden));

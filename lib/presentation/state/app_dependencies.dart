@@ -27,14 +27,16 @@ class AppDependencies {
     required this.portfolioController,
     required this.cmsController,
   }) {
-    // Keep storefront availability, specials, settings, and CMS automatically in sync.
+    // Keep storefront availability, specials, media, and CMS automatically in sync.
     void syncAll() {
       bookingController.refreshExternalChanges();
+      portfolioController.refreshExternalChanges();
       cmsController.refreshExternalChanges();
     }
 
     bookingRepository.addListener(syncAll);
     studioSettingsRepository.addListener(syncAll);
+    studioContentRepository.addListener(syncAll);
   }
 
   factory AppDependencies.seeded({DateTime Function()? clock}) {
@@ -85,6 +87,7 @@ class AppDependencies {
         bookingRepository: bookingRepo,
         updateBookingStatus: updateBookingStatus,
         studioSettingsRepository: settingsRepo,
+        studioContentRepository: contentRepo,
         packageRepository: packageRepo,
         clock: nowFn,
       ),

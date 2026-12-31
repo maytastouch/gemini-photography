@@ -7,11 +7,13 @@ import '../../core/config/brand_config.dart';
 /// Editorial asymmetric hero showcasing Gemini Photography's studio identity.
 class HeroSection extends StatelessComponent {
   const HeroSection({
+    this.heroImageSrc,
     this.acceptingBookings = true,
     this.depositPercentage = BrandConfig.depositPercentage,
     super.key,
   });
 
+  final String? heroImageSrc;
   final bool acceptingBookings;
   final int depositPercentage;
 
@@ -51,7 +53,7 @@ class HeroSection extends StatelessComponent {
         div(classes: 'hero__media-wrap', [
           div(classes: 'hero__frame', [
             img(
-              src: heroAsset.src,
+              src: heroImageSrc ?? heroAsset.src,
               alt: heroAsset.alt,
               classes: 'hero__img',
             ),

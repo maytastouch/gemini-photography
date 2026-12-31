@@ -8,21 +8,27 @@ class PortfolioController extends ListenableState {
   PortfolioController({
     required StudioContentRepository contentRepository,
     required FilterPortfolio filterPortfolio,
-  }) : _filterPortfolio = filterPortfolio,
-       allItems = contentRepository.getPortfolioItems() {
-    _filteredItems = _filterPortfolio(items: allItems, category: _selectedCategory);
+  }) : _contentRepository = contentRepository,
+       _filterPortfolio = filterPortfolio {
+    _filteredItems = _filterPortfolio(
+      items: _contentRepository.getPortfolioItems(),
+      category: _selectedCategory,
+    );
   }
 
+  final StudioContentRepository _contentRepository;
   final FilterPortfolio _filterPortfolio;
-  final List<PortfolioItem> allItems;
 
   PortfolioCategory _selectedCategory = PortfolioCategory.all;
   late List<PortfolioItem> _filteredItems;
   int? _activeLightboxIndex;
 
+  List<PortfolioItem> get allItems => _contentRepository.getPortfolioItems();
   PortfolioCategory get selectedCategory => _selectedCategory;
   List<PortfolioItem> get filteredItems => _filteredItems;
   int? get activeLightboxIndex => _activeLightboxIndex;
+
+  String resolveImageSrc(PortfolioItem item) => _contentRepository.resolvePortfolioImageSrc(item);
 
   PortfolioItem? get activeLightboxItem {
     final idx = _activeLightboxIndex;
@@ -62,6 +68,14 @@ class PortfolioController extends ListenableState {
     final idx = _activeLightboxIndex;
     if (idx == null || _filteredItems.isEmpty) return;
     _activeLightboxIndex = (idx - 1 + _filteredItems.length) % _filteredItems.length;
+    notifyListeners();
+  }
+
+  void refreshExternalChanges() {
+    _filteredItems = _filterPortfolio(items: allItems, category: _selectedCategory);
+    if (_activeLightboxIndex != null && _activeLightboxIndex! >= _filteredItems.length) {
+      _activeLightboxIndex = null;
+    }
     notifyListeners();
   }
 }
